@@ -437,3 +437,9 @@ curl -m 10 http://<ip>:5000/visitors from the Mac → works (-m = timeout). The 
 Split problems in half: test from inside the server, then from outside, then with the browser removed.
 
 fail2ban installed, sshd jail active (5 failures in 10 min = 10 min ban)
+
+## fail2ban (droplet)
+- Installed fail2ban; sshd jail is active and reads the systemd journal
+- Custom settings in `/etc/fail2ban/jail.local` (never edit `jail.conf`): `bantime = 1h`, `bantime.increment = true` so repeat offenders get longer bans
+- First 2 days: 602 failed attempts caught, 40 bans. Top repeat offender 92.118.39.77 (banned 11 times on the old 10-minute default)
+- Check: `sudo fail2ban-client status sshd` · Ban history: `sudo grep "Ban " /var/log/fail2ban.log`
