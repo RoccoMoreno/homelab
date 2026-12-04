@@ -443,3 +443,8 @@ fail2ban installed, sshd jail active (5 failures in 10 min = 10 min ban)
 - Custom settings in `/etc/fail2ban/jail.local` (never edit `jail.conf`): `bantime = 1h`, `bantime.increment = true` so repeat offenders get longer bans
 - First 2 days: 602 failed attempts caught, 40 bans. Top repeat offender 92.118.39.77 (banned 11 times on the old 10-minute default)
 - Check: `sudo fail2ban-client status sshd` · Ban history: `sudo grep "Ban " /var/log/fail2ban.log`
+
+Wazuh 4.14.11 single-node in Docker on the PC (WSL 2, 10 GB of RAM via .wslconfig)
+Pulled the images one at a time to get around the EOF download errors
+Fixed the dashboard's stuck .kibana_1 index by deleting it and restarting the dashboard
+To do: change the default admin password before connecting agents
